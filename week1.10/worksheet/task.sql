@@ -1,10 +1,10 @@
+
 -- W1
 SELECT members.membership, COUNT(*) AS total_trips, ROUND(SUM(trips.cost), 2) AS total_cost
 FROM trips
 JOIN members ON trips.member_id = members.member_id
 GROUP BY members.membership
 ORDER BY total_trips DESC;
-
 
 -- W2
 SELECT members.first_name, members.last_name, COUNT(*) AS total_trips
@@ -14,7 +14,6 @@ GROUP BY members.member_id, members.first_name, members.last_name
 HAVING COUNT(*) > 10
 ORDER BY total_trips DESC, members.last_name ASC;
 
-
 -- W3
 SELECT trips.trip_id, members.last_name, stations.name AS station_name, trips.duration_mins
 FROM trips
@@ -22,7 +21,6 @@ JOIN members ON trips.member_id = members.member_id
 JOIN stations ON trips.start_station = stations.station_id
 WHERE trips.duration_mins > 60
 ORDER BY trips.duration_mins DESC;
-
 
 -- W4
 SELECT stations.name AS station_name, COUNT(*) AS total_trips
@@ -32,7 +30,6 @@ WHERE trips.start_time >= '2026-11-01' AND trips.start_time < '2026-12-01'
 GROUP BY stations.station_id, stations.name
 HAVING COUNT(*) > 5
 ORDER BY total_trips DESC, stations.name ASC;
-
 
 -- W5
 SELECT members.last_name, ROUND(SUM(trips.cost), 2) AS total_spent
